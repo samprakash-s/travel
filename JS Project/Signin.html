@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="import" href="Login.html">
+</head>
+<style>
+    #background1 {
+        background-image: url("Thiruvalluvar Statue.jpg");
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-attachment: local;
+        background-size: cover;
+        text-align: center;
+        position: relative;
+        height: 265px;
+    }
+    .card {
+        display: block;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        margin: 100px auto;
+        text-align: center;
+        width: 500px;
+        height: 460px;
+        padding: 20px;
+        transition: transfrom.9s;
+    }
+
+    .card:hover {
+        transform: scale(1.1);
+    }
+
+    #ii {
+        border-radius: 25%;
+        background-color: rgb(48, 48, 131);
+        font-size: small;
+        cursor: pointer;
+    }
+
+    nav {
+        background-color: lightgrey;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px;
+        position: fixed;
+        top: 0;
+        right: 0px;
+        width: 99%;
+        z-index: 1000;
+        
+    }
+
+    a {
+        text-decoration: none;
+        font-size: 20px;
+        color: black;
+        border-radius: 0%;
+        margin-right: 40px;
+    }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+    }
+
+    .social-icons {
+        font-size: 25px;
+        margin-left: 5px;
+        align-items: center;
+        
+    }
+</style>
+
+<body id="background1">
+       <!-- Login page -->
+       <div class="card">
+        <h1>Kanyakumari Tourism</h1>
+        <p>For Booking Visit</p>
+        <input type="text" placeholder="Username" id="i1"> <br><br>
+        <input type="password" placeholder="password" id="i2"><br><br>
+        <p id="iii">Forget password</p>
+        <button id="ii" onclick="Validate()">Login</button> &nbsp; &nbsp;
+        <a href="Signin.html"> <button id="ii" onclick="">Sign in</button></a>
+    </div>
+    <nav>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#aboutus">About Us</a>
+            <a href="#Tours Place">Tours Place</a>
+            <a href="#e-Booking">e-Booking</a>
+        </div>
+        <div class="social-icons">
+            <a href="https://facebook.com/profile.php?id=100034620912813" class="fa fa-facebook"
+                style="color: navy;"></a>
+            <a href="https://instagram.com/mr_sam_offi_/profilecard/?igsh=a25jy3gwZHFxMjkw" class="fa fa-instagram"
+                style="color: rgb(233, 20, 20);"></a>
+            <a href="https://youtube.com/@samprakash557" class="fa fa-youtube" style="color: red;"></a>
+            <a href="https://twitter.com" class="fa fa-twitter" style="color:rgb(60, 162, 196);"></a>
+        </div>
+    </nav>
+
+
+    <div class="card">
+        <h1>KanyaKumari Tourism</h1>
+        <p>For Booking Visit</p>
+        <p>SIGN IN FORM</p>
+        <input type="text" placeholder="Username" id="i1"> <br><br>
+        <input type="email" placeholder="Email" id="i3"><br><br>
+        <input type="password" placeholder="Password" id="i2"><br><br>
+        <input type="password" placeholder="Confirm Password" id="i5"><br><br>
+        <input type="text" placeholder="Phone Number" id="i4"><br><br>
+        <a href="Login.html"><button id="ii" onclick="validate()">Sign in</button> </a>
+        <h4>or</h4>
+        <a href="http://accounts.google.com"> <button id="ii">Sign in with Google </button> </a>
+    </div>
+</body>
+<script>
+    function validate() {
+        console.log("Function validate() called");
+        var name = document.getElementById("i1").value;
+        var password = document.getElementById("i2").value;
+        var confirmPassword = document.getElementById("i5").value;
+        var email = document.getElementById("i3").value;
+        var number = document.getElementById("i4").value;
+
+        console.log("Name: " + name);
+        console.log("Password: " + password);
+        console.log("Confirm Password: " + confirmPassword);
+        console.log("Email: " + email);
+        console.log("Number: " + number);
+
+        var alpha = /^[A-Za-z]+$/;
+        var pass = /^(?=.*\d)(?=.*[a-zA-Z])[a-zA-Z0-9]{7,}$/;
+        var num = /^([0-9]{10})+$/;
+        var mail = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+
+        if (name == "") {
+            alert("Fill the Name Field");
+        }
+        else if (!alpha.test(name)) {
+            alert("Use only alphabets");
+        }
+
+        if (password == "") {
+            alert("Fill the Password Field");
+        }
+        else if (!pass.test(password)) {
+            alert("Create a strong password");
+        }
+
+        if (confirmPassword == "") {
+            alert("Fill the Confirm Password Field");
+        }
+        else if (password != confirmPassword) {
+            alert("Passwords do not match");
+        }
+
+        if (email == "") {
+            alert("Fill the Email Field");
+        }
+        else if (!mail.test(email)) {
+            alert("Give the correct mail address");
+        }
+
+        if (number == "") {
+            alert("Fill the Number Field");
+        }
+        else if (!num.test(number)) {
+            alert("Give a 10-digit number");
+        }
+        else {
+            alert("Submitted successfully");
+            document.getElementById("i1").value = "";
+            document.getElementById("i2").value = "";
+            document.getElementById("i5").value = "";
+            document.getElementById("i3").value = "";
+            document.getElementById("i4").value = "";
+        }
+    }
+</script>
+
+</html>

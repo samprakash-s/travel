@@ -1,0 +1,21 @@
+<input type="text" id="search" placeholder="Search tours...">
+<div id="filteredTours"></div>
+
+<script>
+    const filteredContainer = document.getElementById('filteredTours');
+    const searchInput = document.getElementById('search');
+
+    searchInput.addEventListener('input', (event) => {
+        const searchTerm = event.target.value.toLowerCase();
+        const filteredTours = tours.filter(tour => 
+            tour.name.toLowerCase().includes(searchTerm)
+        );
+
+        filteredContainer.innerHTML = '';
+        filteredTours.forEach(tour => {
+            const tourDiv = document.createElement('div');
+            tourDiv.textContent = `${tour.name} - ${tour.location}`;
+            filteredContainer.appendChild(tourDiv);
+        });
+    });
+</script>
